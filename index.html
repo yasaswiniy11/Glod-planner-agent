@@ -1,0 +1,527 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Goal Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            🚀 AI Goal Planner
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#planner">Planner</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="badge">🤖 AI Powered Goal Planning</span>
+
+            <h1>
+                Turn Your Goals Into
+                <span>Actionable Plans</span>
+            </h1>
+
+            <p>
+                Enter your goal and let our AI agents analyze,
+                research, build and validate a personalized plan.
+            </p>
+
+            <a href="#planner" class="primary-btn">
+                Start Planning →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Goal Planner -->
+    <section class="planner-section" id="planner">
+
+        <div class="section-heading">
+            <span class="small-title">AI GOAL PLANNER</span>
+
+            <h2>
+                What do you want to achieve?
+            </h2>
+
+            <p>
+                Describe your goal below. Be as specific as possible.
+            </p>
+        </div>
+
+
+        <div class="planner-card">
+
+            <label for="goal">
+                🎯 Enter Your Goal
+            </label>
+
+            <textarea
+                id="goal"
+                placeholder="Example: Build an AI Resume Analyzer using Python..."
+                rows="5"
+            ></textarea>
+
+            <div class="input-footer">
+
+                <span id="character-count">
+                    0 characters
+                </span>
+
+                <button
+                    class="generate-btn"
+                    onclick="generatePlan()"
+                >
+                    ✨ Generate My Plan
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- AI Agents -->
+        <div class="agents">
+
+            <div class="agent-card" id="agent1">
+
+                <div class="agent-icon">
+                    🔍
+                </div>
+
+                <div>
+                    <h3>Problem Analyzer</h3>
+
+                    <p>
+                        Understands your goal and identifies
+                        the important requirements.
+                    </p>
+                </div>
+
+                <span class="status" id="status1">
+                    Waiting
+                </span>
+
+            </div>
+
+
+            <div class="agent-card" id="agent2">
+
+                <div class="agent-icon">
+                    🌐
+                </div>
+
+                <div>
+                    <h3>Tech Researcher</h3>
+
+                    <p>
+                        Researches technologies, tools and
+                        resources required for your goal.
+                    </p>
+                </div>
+
+                <span class="status" id="status2">
+                    Waiting
+                </span>
+
+            </div>
+
+
+            <div class="agent-card" id="agent3">
+
+                <div class="agent-icon">
+                    🏗️
+                </div>
+
+                <div>
+                    <h3>Solution Builder</h3>
+
+                    <p>
+                        Creates a step-by-step actionable
+                        solution for your goal.
+                    </p>
+                </div>
+
+                <span class="status" id="status3">
+                    Waiting
+                </span>
+
+            </div>
+
+
+            <div class="agent-card" id="agent4">
+
+                <div class="agent-icon">
+                    ✅
+                </div>
+
+                <div>
+                    <h3>QA Validator</h3>
+
+                    <p>
+                        Reviews the generated plan and
+                        validates the final result.
+                    </p>
+                </div>
+
+                <span class="status" id="status4">
+                    Waiting
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Result -->
+        <div class="result-section" id="result">
+
+            <div class="result-header">
+
+                <div>
+                    <span class="small-title">
+                        GENERATED PLAN
+                    </span>
+
+                    <h2>📋 Your Personalized Goal Plan</h2>
+                </div>
+
+                <button
+                    class="copy-btn"
+                    onclick="copyPlan()"
+                >
+                    📋 Copy Plan
+                </button>
+
+            </div>
+
+
+            <div class="result-content" id="result-content">
+
+                <div class="empty-result">
+
+                    <div class="empty-icon">
+                        ✨
+                    </div>
+
+                    <h3>Your plan will appear here</h3>
+
+                    <p>
+                        Enter a goal above and click
+                        "Generate My Plan".
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+    <section class="about" id="about">
+
+        <div class="section-heading">
+
+            <span class="small-title">
+                ABOUT THE PROJECT
+            </span>
+
+            <h2>
+                How AI Goal Planner Works
+            </h2>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step">
+                <span>01</span>
+                <h3>Enter Goal</h3>
+                <p>
+                    Tell the AI what you want to achieve.
+                </p>
+            </div>
+
+            <div class="step">
+                <span>02</span>
+                <h3>AI Analysis</h3>
+                <p>
+                    Multiple AI agents analyze your goal.
+                </p>
+            </div>
+
+            <div class="step">
+                <span>03</span>
+                <h3>Build Plan</h3>
+                <p>
+                    AI creates a structured action plan.
+                </p>
+            </div>
+
+            <div class="step">
+                <span>04</span>
+                <h3>Validate</h3>
+                <p>
+                    The final plan is reviewed and validated.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 AI Goal Planner | Built with AI 🤖
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        const goalInput = document.getElementById("goal");
+        const characterCount =
+            document.getElementById("character-count");
+
+        goalInput.addEventListener("input", function () {
+
+            characterCount.textContent =
+                `${this.value.length} characters`;
+
+        });
+
+
+        async function generatePlan() {
+
+            const goal = goalInput.value.trim();
+
+            if (!goal) {
+
+                alert("Please enter your goal first.");
+
+                return;
+            }
+
+
+            // Change agent statuses
+
+            updateStatus(1, "Working");
+            updateStatus(2, "Waiting");
+            updateStatus(3, "Waiting");
+            updateStatus(4, "Waiting");
+
+
+            const result = document.getElementById(
+                "result-content"
+            );
+
+
+            result.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+
+                    <h3>AI agents are working...</h3>
+
+                    <p>
+                        Analyzing your goal and creating
+                        your personalized plan.
+                    </p>
+                </div>
+            `;
+
+
+            /*
+                Connect this section to your Python backend.
+
+                Example:
+
+                const response = await fetch(
+                    "http://localhost:5000/generate",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            goal: goal
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                displayResult(data);
+            */
+
+
+            // Demo simulation
+
+            setTimeout(() => {
+
+                updateStatus(1, "Completed");
+                updateStatus(2, "Working");
+
+            }, 1000);
+
+
+            setTimeout(() => {
+
+                updateStatus(2, "Completed");
+                updateStatus(3, "Working");
+
+            }, 2000);
+
+
+            setTimeout(() => {
+
+                updateStatus(3, "Completed");
+                updateStatus(4, "Working");
+
+            }, 3000);
+
+
+            setTimeout(() => {
+
+                updateStatus(4, "Completed");
+
+                displayResult(goal);
+
+            }, 4000);
+
+        }
+
+
+        function updateStatus(number, status) {
+
+            const element =
+                document.getElementById(`status${number}`);
+
+            element.textContent = status;
+
+            element.className = "status";
+
+            if (status === "Working") {
+
+                element.classList.add("working");
+
+            }
+
+            if (status === "Completed") {
+
+                element.classList.add("completed");
+
+            }
+
+        }
+
+
+        function displayResult(goal) {
+
+            const result =
+                document.getElementById("result-content");
+
+            result.innerHTML = `
+
+                <div class="generated-result">
+
+                    <h3>🎯 Goal</h3>
+
+                    <p>${goal}</p>
+
+
+                    <h3>🔍 1. Problem Analysis</h3>
+
+                    <p>
+                        The AI analyzed your goal and
+                        identified the major requirements,
+                        skills and resources needed.
+                    </p>
+
+
+                    <h3>🌐 2. Research</h3>
+
+                    <p>
+                        Relevant technologies, learning
+                        resources and tools should be
+                        researched based on your goal.
+                    </p>
+
+
+                    <h3>🏗️ 3. Action Plan</h3>
+
+                    <ol>
+
+                        <li>Define the exact requirements.</li>
+
+                        <li>Choose the appropriate technologies.</li>
+
+                        <li>Break the goal into smaller tasks.</li>
+
+                        <li>Implement each task step-by-step.</li>
+
+                        <li>Test and improve the result.</li>
+
+                    </ol>
+
+
+                    <h3>✅ 4. Validation</h3>
+
+                    <p>
+                        Review your progress regularly and
+                        verify that each milestone has been
+                        completed successfully.
+                    </p>
+
+                </div>
+            `;
+
+        }
+
+
+        function copyPlan() {
+
+            const result =
+                document.getElementById("result-content");
+
+            navigator.clipboard.writeText(
+                result.innerText
+            );
+
+            alert("Plan copied!");
+
+        }
+
+    </script>
+
+</body>
+</html>
+```
